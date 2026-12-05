@@ -29,7 +29,7 @@ import { Sun, Moon } from "lucide-astro";
 <script>
   function applyTheme() {
     // Domyślnie ciemny (spójnie ze skryptem w BaseMeta.astro)
-    const theme = localStorage.getItem("theme") || "dark";
+    const theme = localStorage.getItem("theme-choice") || "dark";
 
     if (theme === "dark") {
       document.documentElement.classList.add("dark");
@@ -47,7 +47,7 @@ import { Sun, Moon } from "lucide-astro";
         element.classList.toggle("dark");
 
         const isDark = element.classList.contains("dark");
-        localStorage.setItem("theme", isDark ? "dark" : "light");
+        localStorage.setItem("theme-choice", isDark ? "dark" : "light");
       };
     }
   };

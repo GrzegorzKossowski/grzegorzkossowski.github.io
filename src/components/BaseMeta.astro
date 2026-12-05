@@ -39,7 +39,8 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 <script is:inline>
   // Domyślnie motyw ciemny; jasny tylko, gdy użytkownik sam go wybrał przełącznikiem.
   // Zapis do localStorage robi wyłącznie przełącznik (ThemeIcon).
-  const theme = localStorage.getItem("theme") || "dark";
+  // Klucz "theme-choice" zastąpił stary "theme" (stary skrypt zapisywał 'light' automatycznie)
+  localStorage.removeItem("theme");
+  const theme = localStorage.getItem("theme-choice") || "dark";
   document.documentElement.classList.toggle("dark", theme === "dark");
 </script>
-

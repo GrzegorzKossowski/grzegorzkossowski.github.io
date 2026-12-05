@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://grzegorzkossowski.github.io', // Lub Twoja własna domena
+  site: 'https://kossowski.eu', // Własna domena (github.io przekierowuje tu 301)
   base: '/', // Jeśli to Twoja główna strona (uzytkownik.github.io), zostaw '/'
   prefetch: true,
   vite: {
