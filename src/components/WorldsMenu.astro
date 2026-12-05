@@ -2,13 +2,21 @@
 // src/components/WorldsMenu.astro – rozwijane menu „Moje światy”
 // Zwykły <button> zamiast <details>/<summary>: kolor płynnie zmienia się przy zmianie motywu tak jak u linków
 import { ChevronDown } from "lucide-astro";
-import { worldCategories } from "../utils/categories";
+import { getCollection } from "astro:content";
+import { CATEGORY_VALUES, categoryLabel, categorySlug } from "../utils/categories";
 
 interface Props {
   align?: "left" | "center";
 }
 const { align = "left" } = Astro.props;
 const current = Astro.url.pathname;
+
+// Tylko kategorie, które mają co najmniej jedną książkę – w kolejności z CATEGORY_VALUES
+const used = new Set((await getCollection("books")).map((b) => b.data.category));
+const worldCategories = CATEGORY_VALUES.filter((c) => used.has(c)).map((c) => ({
+  slug: categorySlug(c),
+  name: categoryLabel(c),
+}));
 ---
 
 <div class="worlds-menu relative group/menu">
@@ -32,7 +40,7 @@ const current = Astro.url.pathname;
   >
     {
       worldCategories.map((cat) => {
-        const href = `/kategorie/${cat.id}`;
+        const href = `/kategorie/${cat.slug}/`;
         return (
           <li>
             <a

@@ -1,24 +1,13 @@
 import { defineCollection, z } from "astro:content";
+import { CATEGORY_VALUES } from "../utils/categories";
 
 const books = defineCollection({
   type: "content",
   schema: ({ image }) =>
     z.object({
       title: z.string(),
-      category: z.enum([
-        "romans",
-        "romantasy",
-        "fantastyka",
-        "erotyka",
-        "sf",
-        "poradniki",
-        "kryminał",
-        "sensacja",
-        "thriller",
-        "poezja",
-        "dziecięca",
-        "inne",
-      ]),
+      // Lista dozwolonych kategorii: src/utils/categories.ts
+      category: z.enum(CATEGORY_VALUES),
       // Obrazek jest opcjonalny - jeśli go nie ma, Zod zwróci undefined
       cover: image().optional(),
       publishDate: z.date(),
