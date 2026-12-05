@@ -5,14 +5,12 @@ import { Image } from "astro:assets";
 import { Sparkles, ChevronRight } from "lucide-astro";
 import placeholderCover from "../assets/covers/placeholder-cover.jpg";
 import Badge from "./Badge.astro";
-
-const allBooks = await getCollection("books");
-const latest = allBooks
-  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf())
-  .slice(0, 3);
+import { getBookStatus, pickLatestWindow } from "../utils/latestWindow";
 
 const now = new Date();
-const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+const allBooks = await getCollection("books");
+const latest = pickLatestWindow(allBooks, now, 4);
+const showPlaceholder = latest.length < 4;
 ---
 
 <section class="py-24 bg-gray-50 dark:bg-slate-900/10" id="latest">
@@ -27,13 +25,12 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-      {/* Pętla renderująca 3 pobrane książki */}
+      {/* Okno 4 tytułów: Nowości → najbliższe Zapowiedzi → najnowsze regularne */}
       {
         latest.map((book) => {
-          const isFuture = book.data.publishDate > now;
-          const isRecent =
-            now.getTime() - book.data.publishDate.getTime() < THIRTY_DAYS_MS;
-          const showBadge = isFuture || isRecent;
+          const status = getBookStatus(book.data.publishDate, now);
+          const isFuture = status === "future";
+          const showBadge = status !== "regular";
           const coverImage = (book.data.cover || placeholderCover) as any;
 
           return (
@@ -76,6 +73,7 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
         })
       }
 
+      {showPlaceholder && (
       <div
         class="bg-white dark:bg-slate-900/40 p-5 rounded-2xl border border-gray-100 dark:border-slate-800 h-full flex flex-col group opacity-90 hover:opacity-100 transition-all duration-300 hover:shadow-xl"
       >
@@ -124,6 +122,7 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
           Wkrótce <ChevronRight size={14} />
         </div>
       </div>
+      )}
     </div>
   </div>
 </section>
