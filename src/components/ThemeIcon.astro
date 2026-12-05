@@ -28,12 +28,8 @@ import { Sun, Moon } from "lucide-astro";
 
 <script>
   function applyTheme() {
-    const localStorageTheme = localStorage.getItem("theme");
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-      .matches
-      ? "dark"
-      : "light";
-    const theme = localStorageTheme || systemTheme;
+    // Domyślnie ciemny (spójnie ze skryptem w BaseMeta.astro)
+    const theme = localStorage.getItem("theme") || "dark";
 
     if (theme === "dark") {
       document.documentElement.classList.add("dark");

@@ -37,16 +37,9 @@ const { title, description, image = "/blog-placeholder-1.jpg" } = Astro.props;
 />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <script is:inline>
-  const savedTheme = localStorage.getItem("theme");
-  // ZMIANA: Jeśli nie ma nic w pamięci (null), wybierz 'light'.
-  const theme = savedTheme || "light";
-
-  // Aplikuje klasę 'dark' tylko jeśli theme to 'dark'
+  // Domyślnie motyw ciemny; jasny tylko, gdy użytkownik sam go wybrał przełącznikiem.
+  // Zapis do localStorage robi wyłącznie przełącznik (ThemeIcon).
+  const theme = localStorage.getItem("theme") || "dark";
   document.documentElement.classList.toggle("dark", theme === "dark");
-
-  // Opcjonalnie: zapisz od razu 'light', żeby stan był spójny
-  if (!savedTheme) {
-    localStorage.setItem("theme", "light");
-  }
 </script>
 

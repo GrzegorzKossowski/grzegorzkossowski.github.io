@@ -1,38 +1,87 @@
 ---
-import SmartEmail from "../components/SmartEmail.astro";
 import Layout from "../layouts/Layout.astro";
-interface Props {
-  firstName: string;
-  lastName:string;
-}
-const { 
-  firstName, 
-  lastName
-} = Astro.props;
+
+const lastUpdate = "5 grudnia 2026";
+const linkClass = "text-romance-600 dark:text-gold-500 hover:underline";
+const h2Class = "text-xl font-bold mt-10 mb-4 text-gray-900 dark:text-white";
 ---
 
-<Layout title="Polityka Prywatności" showNewsletter={false}>
-  <section class="py-24 bg-white dark:bg-slate-950">
+<Layout title="Polityka Prywatności">
+  <section class="py-24 bg-white dark:bg-slate-950 transition-colors duration-500">
     <div class="container mx-auto px-5 max-w-3xl text-gray-700 dark:text-gray-300 leading-relaxed">
-      <h1 class="text-4xl font-bold mb-8 text-gray-900 dark:text-white font-serif">Polityka Prywatności</h1>
-      
-      <h2 class="text-xl font-bold mt-8 mb-4 text-gray-900 dark:text-white">1. Informacje ogólne</h2>
-      <p>Administratorem danych osobowych zbieranych za pośrednictwem strony jest Grzegorz Kossowski z siedzibą w Warszawie. Możesz się ze mną skontaktować przez <a href="/kontakt" class={`text-romance-600 dark:text-gold-500 hover:underline cursor-pointer`}>formularz kontaktowy</a>.</p>
+      <h1 class="text-4xl font-bold mb-4 text-gray-900 dark:text-white font-serif">Polityka Prywatności</h1>
+      <p class="text-sm opacity-70">Ostatnia aktualizacja: {lastUpdate}</p>
 
-      <h2 class="text-xl font-bold mt-8 mb-4 text-gray-900 dark:text-white">2. Jakie dane zbieram?</h2>
-      <p>Zbieram dane, które dobrowolnie podajesz w formularzu newslettera: imię oraz adres e-mail. Strona korzysta również z plików cookies w celach statystycznych (np. Google Analytics) oraz technicznych.</p>
+      <h2 class={h2Class}>1. Informacje ogólne</h2>
+      <p>
+        Strona kossowski.eu jest autorską wizytówką Grzegorza Kossowskiego i ma charakter
+        wyłącznie informacyjny: prezentuje książki, serie i zapowiedzi.
+      </p>
+      <p>
+        <strong>Nie zbieram Twoich danych osobowych.</strong> Na stronie nie ma formularzy kontaktowych, newslettera,
+        kont użytkowników, komentarzy ani narzędzi analitycznych czy reklamowych (np. Google Analytics, Meta Pixel).
+      </p>
 
-      <h2 class="text-xl font-bold mt-8 mb-4 text-gray-900 dark:text-white">3. Cel przetwarzania danych</h2>
-      <ul class="list-disc ml-6 mt-2 mb-4">
-        <li>Wysyłka newslettera z informacjami o nowościach i premierach.</li>
-        <li>Analiza ruchu na stronie w celu poprawy jej działania.</li>
-      </ul>
+      <h2 class={h2Class}>2. Pliki cookies i pamięć przeglądarki</h2>
+      <p>
+        Strona nie ustawia plików cookies. Zapisuje w pamięci Twojej przeglądarki (<em>localStorage</em>) tylko dwie
+        informacje niezbędne do jej działania. Pozostają one na Twoim urządzeniu i nie są nigdzie wysyłane:
+      </p>
+      <div class="overflow-x-auto my-6">
+        <table class="w-full text-sm border border-gray-200 dark:border-slate-800">
+          <thead class="bg-gray-50 dark:bg-slate-900">
+            <tr>
+              <th class="text-left p-3 font-semibold">Nazwa</th>
+              <th class="text-left p-3 font-semibold">Cel</th>
+              <th class="text-left p-3 font-semibold">Okres przechowywania</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-gray-200 dark:border-slate-800">
+              <td class="p-3 font-mono">theme</td>
+              <td class="p-3">Zapamiętanie wybranego motywu (jasny / ciemny).</td>
+              <td class="p-3">Do czasu wyczyszczenia danych przeglądarki.</td>
+            </tr>
+            <tr class="border-t border-gray-200 dark:border-slate-800">
+              <td class="p-3 font-mono">cookies-accepted</td>
+              <td class="p-3">Zapamiętanie, że zamknięto komunikat o plikach cookies.</td>
+              <td class="p-3">30 dni.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Są to dane techniczne niezbędne do działania strony, dlatego nie wymagają zgody. Możesz je w każdej chwili usunąć,
+        czyszcząc dane witryny w ustawieniach przeglądarki. Strona będzie działać dalej, pokaże tylko domyślny motyw
+        i ponownie wyświetli komunikat.
+      </p>
 
-      <h2 class="text-xl font-bold mt-8 mb-4 text-gray-900 dark:text-white">4. Prawa użytkownika</h2>
-      <p>Masz prawo do wglądu w swoje dane, ich poprawiania, ograniczenia przetwarzania oraz żądania ich usunięcia (prawo do bycia zapomnianym). Wypisanie się z newslettera jest możliwe w każdej chwili za pomocą linku w stopce wiadomości.</p>
 
-      <h2 class="text-xl font-bold mt-8 mb-4 text-gray-900 dark:text-white">5. Cookies</h2>
-      <p>Strona wykorzystuje pliki cookies do przechowywania informacji o Twoich preferencjach (np. tryb ciemny/jasny). Możesz zablokować cookies w ustawieniach swojej przeglądarki.</p>
+      <h2 class={h2Class}>3. Czcionki</h2>
+      <p>
+        Do wyświetlania tekstu strona pobiera czcionki z serwisu Google Fonts. Przy pobieraniu Twoja przeglądarka łączy się
+        z serwerami Google i przekazuje im adres IP. Szczegóły:
+        <a href="https://policies.google.com/privacy?hl=pl" class={linkClass} target="_blank" rel="noopener noreferrer">Polityka prywatności Google</a>.
+      </p>
+
+      <h2 class={h2Class}>4. Linki zewnętrzne</h2>
+      <p>
+        Strona zawiera odnośniki do zewnętrznych serwisów, m.in. księgarni Empik i mediów społecznościowych. Po przejściu
+        na inną stronę obowiązuje polityka prywatności jej właściciela.
+      </p>
+
+      <h2 class={h2Class}>5. Twoje prawa</h2>
+      <p>
+        Ponieważ nie przetwarzam Twoich danych osobowych, nie przechowuję żadnych informacji, które mogłyby Cię dotyczyć.
+        Jeśli uważasz, że Twoje dane są przetwarzane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony
+        Danych Osobowych (<a href="https://uodo.gov.pl" class={linkClass} target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>).
+      </p>
+
+      <h2 class={h2Class}>6. Zmiany polityki</h2>
+      <p>
+        Gdy zmieni się sposób działania strony, zaktualizuję tę politykę. Aktualna wersja jest zawsze dostępna na tej
+        stronie, a data ostatniej zmiany znajduje się na górze.
+      </p>
     </div>
   </section>
 </Layout>

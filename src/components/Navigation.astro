@@ -1,26 +1,24 @@
 ---
 import ThemeIcon from "../components/ThemeIcon.astro";
-import { Book, BookOpen } from "lucide-astro";
-import { slugify } from "../utils/slugify";
+import WorldsMenu from "./WorldsMenu.astro";
+import { Book } from "lucide-astro";
 interface Props {
   firstName?: string;
   lastName?: string;
-  showNewsletter?: boolean;
 }
-const { firstName, lastName, showNewsletter } = Astro.props;
+const { firstName, lastName } = Astro.props;
 const navLinks = [
   { href: "/nowosci", label: "Nowości" },
   { href: "/ksiazki", label: "Książki" },
   { href: "/serie", label: "Serie" },
-  { href: "/o-mnie", label: "O mnie" },
-  { href: "/humor", label: "Humor" },
 ];
 ---
 
 <header
   class="body-font border-b border-gray-100 dark:border-slate-800 transition-colors duration-500 sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-sm"
 >
-  <div class="container mx-auto flex p-5 items-center justify-between">
+  <!-- overflow-visible: .container ma globalnie overflow-hidden, które ucinało menu „Moje światy” -->
+  <div class="container mx-auto flex p-5 items-center justify-between overflow-visible">
     <a
       href="/"
       class="flex title-font font-medium items-center group cursor-pointer"
@@ -40,28 +38,17 @@ const navLinks = [
 
     <div class="flex items-center">
       <nav
-        class="hidden md:flex flex-wrap items-center text-base font-medium mr-6"
+        class="hidden md:flex items-center gap-6 text-base font-medium mr-6"
       >
         {
           navLinks.map((link) => (
-            <a href={link.href} class="mr-6 link-elegant">
+            <a href={link.href} class="link-elegant">
               {link.label}
             </a>
           ))
         }
+        <WorldsMenu align="left" />
       </nav>
-      
-      {
-        showNewsletter && (
-          <a
-            href="#newsletter"
-            class="hidden lg:inline-flex items-center justify-center btn-primary py-2! px-5! text-sm mr-6"
-          >
-            <BookOpen class="mr-2" size={16} />
-            Dla Ciebie
-          </a>
-        )
-      }
 
       <div class="pl-6">
         <ThemeIcon />
@@ -73,15 +60,16 @@ const navLinks = [
     class="md:hidden border-t border-gray-50 dark:border-slate-800/50 bg-gray-50/30 dark:bg-slate-900/20"
   >
     <nav
-      class="flex flex-wrap justify-center gap-x-6 gap-y-2 p-4 text-base font-medium"
+      class="flex flex-wrap justify-center items-center gap-x-6 gap-y-2 p-4 text-base font-medium"
     >
       {
         navLinks.map((link) => (
-          <a href={link.href} class="mr-6 link-elegant">
+          <a href={link.href} class="link-elegant">
             {link.label}
           </a>
         ))
       }
+      <WorldsMenu align="center" />
     </nav>
   </div>
 </header>

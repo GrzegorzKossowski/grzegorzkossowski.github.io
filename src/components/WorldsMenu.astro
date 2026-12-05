@@ -1,0 +1,78 @@
+---
+// src/components/WorldsMenu.astro – rozwijane menu „Moje światy”
+// Zwykły <button> zamiast <details>/<summary>: kolor płynnie zmienia się przy zmianie motywu tak jak u linków
+import { ChevronDown } from "lucide-astro";
+import { worldCategories } from "../utils/categories";
+
+interface Props {
+  align?: "left" | "center";
+}
+const { align = "left" } = Astro.props;
+const current = Astro.url.pathname;
+---
+
+<div class="worlds-menu relative group/menu">
+  <button
+    type="button"
+    aria-haspopup="true"
+    aria-expanded="false"
+    class="worlds-menu-toggle link-elegant cursor-pointer inline-flex items-center gap-1 select-none rounded outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+  >
+    Moje światy
+    <ChevronDown
+      size={16}
+      class="transition-[transform,color,stroke] duration-300 group-data-open/menu:rotate-180"
+    />
+  </button>
+  <ul
+    class:list={[
+      "hidden group-data-open/menu:block absolute top-full mt-3 min-w-48 py-2 z-50 rounded-xl border border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-xl transition-colors duration-500",
+      align === "center" ? "left-1/2 -translate-x-1/2" : "left-0",
+    ]}
+  >
+    {
+      worldCategories.map((cat) => {
+        const href = `/kategorie/${cat.id}`;
+        return (
+          <li>
+            <a
+              href={href}
+              class:list={[
+                "block px-5 py-2 text-base hover:bg-gray-50 dark:hover:bg-slate-900 hover:text-romance-600 dark:hover:text-gold-500 transition-colors",
+                current.startsWith(href) && "text-romance-600 dark:text-gold-500",
+              ]}
+            >
+              {cat.name}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+
+<script>
+  const setOpen = (menu: Element, open: boolean) => {
+    menu.toggleAttribute("data-open", open);
+    menu.querySelector(".worlds-menu-toggle")?.setAttribute("aria-expanded", String(open));
+  };
+  const closeAll = (except?: Element | null) =>
+    document.querySelectorAll(".worlds-menu[data-open]").forEach((m) => m !== except && setOpen(m, false));
+
+  // Delegacja zdarzeń na document – działa też po nawigacji ClientRouter
+  document.addEventListener("click", (e) => {
+    const target = e.target as Element;
+    const toggle = target.closest(".worlds-menu-toggle");
+    if (toggle) {
+      const menu = toggle.closest(".worlds-menu")!;
+      closeAll(menu);
+      setOpen(menu, !menu.hasAttribute("data-open"));
+      return;
+    }
+    // klik poza menu albo wybór pozycji
+    if (!target.closest(".worlds-menu") || target.closest("a")) closeAll();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeAll();
+  });
+</script>
