@@ -1,7 +1,7 @@
 ---
 title: "Przygody odważnego Kapturka. Gamebook"
 category: "dziecięca"
-cover: "../../assets/covers/placeholder-cover.jpg"
+cover: "../../assets/covers/przygody-kapturka.jpg"
 publishDate: 2015-09-21
 # isNew: true
 buyUrl: "https://www.empik.com/przygody-odwaznego-kapturka-gam-ebook-ebook-pdf-kossowski-grzegorz,p1116081729,ebooki-i-mp3-p"
