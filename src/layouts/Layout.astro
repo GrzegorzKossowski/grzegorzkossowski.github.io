@@ -1,32 +1,29 @@
 ---
-import BaseMeta from "../components/BaseMeta.astro";
+import BaseMeta, { type Props as MetaProps } from "../components/BaseMeta.astro";
 import Footer from "../components/Footer.astro";
 import Navigation from "../components/Navigation.astro";
 import ScrollToTop from "../components/ScrollToTop.astro";
 import { ClientRouter } from "astro:transitions";
 import CookieBanner from "../components/CookieBanner.astro";
 import "../styles/global.css";
-const { title } = Astro.props;
+
+// title, description, image, type – przekazywane do metadanych (BaseMeta)
+type Props = MetaProps;
+const meta = Astro.props;
 ---
 
 <html lang="pl">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <BaseMeta title={title} description="Some description" />
+    <BaseMeta {...meta} />
     <ClientRouter />
   </head>
   <body class="min-h-screen flex flex-col">
     <ScrollToTop />
     <Navigation firstName="Grzegorz" lastName="Kossowski" />
-    <article class="flex-1">
+    <main class="flex-1">
       <slot />
-    </article>
+    </main>
     <Footer firstName="Grzegorz" lastName="Kossowski" />
     <CookieBanner />
-  </body><style>
-    h1 {
-      font-size: 2rem;
-    }
-  </style>
+  </body>
 </html>

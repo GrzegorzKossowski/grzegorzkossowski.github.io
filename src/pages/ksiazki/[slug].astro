@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
+import { excerpt } from "../../utils/site";
 import { ShoppingCart, BookTemplate, Globe, Tag, Timer, Check } from "lucide-astro";
 
 export async function getStaticPaths() {
@@ -18,7 +19,12 @@ const { book } = Astro.props;
 const { Content } = await book.render();
 ---
 
-<Layout title={book.data.title}>
+<Layout
+  title={book.data.series ? `${book.data.title} (${book.data.series}${book.data.seriesOrder ? `, tom ${book.data.seriesOrder}` : ""})` : book.data.title}
+  description={excerpt(book.body) ?? `${book.data.title} – książka Grzegorza Kossowskiego (${book.data.category}).`}
+  image={book.data.cover}
+  type="book"
+>
   <section class="py-24 container mx-auto px-5">
     <div class="flex flex-wrap lg:flex-nowrap gap-12">
       <div class="w-full lg:w-1/3">

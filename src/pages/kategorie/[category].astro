@@ -52,7 +52,10 @@ const sortedBooks = books.sort((a, b) => {
 });
 ---
 
-<Layout title={`Kategoria: ${categoryName}`}>
+<Layout
+  title={`${initialCap(categoryName)} – książki`}
+  description={`Książki Grzegorza Kossowskiego z kategorii ${categoryName}: ${books.length} ${books.length === 1 ? "tytuł" : "tytułów"}, od najnowszych premier.`}
+>
   <section class="container mx-auto py-12 px-4">
     <h1 class="text-4xl md:text-5xl font-serif mb-12">
       Książki z kategorii: <span class="text-romance-600 dark:text-gold-500"
