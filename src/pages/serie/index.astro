@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
 import { initialCap } from "../../utils/initialCap";
 import Badge from "../../components/Badge.astro";
+import { getBookStatus } from "../../utils/latestWindow";
 import placeholderCover from "../../assets/covers/placeholder-cover.jpg";
 
 const allBooks = await getCollection("books");
@@ -37,7 +38,6 @@ const seriesNames = Object.keys(groupedSeries).sort(
   (a, b) => latestDateForSeries(b) - latestDateForSeries(a),
 );
 const now = new Date();
-const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 ---
 
 <Layout title="Serie wydawnicze">
@@ -62,10 +62,9 @@ const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {groupedSeries[name].map((book) => {
-                // TUTAJ: Musisz otworzyć klamrę, aby móc definiować stałe
-                const isFuture = book.data.publishDate > now;
-                const isRecent = now.getTime() - book.data.publishDate.getTime() < THIRTY_DAYS_MS;
-                const showBadge = isFuture || isRecent;
+                const status = getBookStatus(book.data.publishDate, now);
+                const isFuture = status === "future";
+                const showBadge = status !== "regular";
                 const coverImage = (book.data.cover || placeholderCover) as any;
 
                 return (

@@ -1,11 +1,5 @@
 ---
-import { ShoppingBag, BookOpen } from "lucide-astro";
-interface Props {
-  title?: string;
-  description?: string;
-  image?: string;
-}
-const { description, image = "/images/latest-book-mockup-0.jpg" } = Astro.props;
+// Treść przekazywana przez sloty: author, title, description, buttons, image
 ---
 
 <section class="relative overflow-hidden" id="hero">
